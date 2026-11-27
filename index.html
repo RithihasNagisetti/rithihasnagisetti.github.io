@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Nagisetti Rithihas — Imaging Science PhD · WashU</title>
+<meta name="description" content="Nagisetti Rithihas — PhD student in Imaging Science at Washington University in St. Louis (CMIT Lab). SPECT imaging, generative AI, interpretable and safe AI for medical imaging.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --yellow:#F6C21C; --orange:#F29A1F; --coral:#FF6A3D;
+  --bg:#211C19; --bg-2:#37201A; --cream:#FFF3DC;
+  --accent:var(--orange); --yl:var(--yellow); --link:var(--orange); --kind:var(--coral);
+  --fg:#FFFFFF; --body:var(--cream); --muted:#BFB29D; --card:#2c231f; --line:rgba(255,243,220,.16); --ink:#211C19;
+  --serif:'DM Serif Display',Georgia,serif; --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg) linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);color:var(--body);overflow-x:hidden;font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+.links a{font-weight:500}
+a:hover{color:var(--coral);text-decoration:underline;text-underline-offset:3px}
+b,strong{color:var(--yl);font-weight:600}
+.page{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .page{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+nav .brand{font-family:var(--serif);font-size:20px;color:var(--yellow)}
+nav .brand b{color:var(--orange);font-weight:400}
+.nl{display:flex;gap:22px;align-items:center;font-size:14.5px;flex-wrap:wrap}
+.nl a{color:var(--muted)}.nl a:hover,.nl a.on{color:var(--cream);text-decoration:none}
+.nl a.on{border-bottom:2px solid var(--coral)}
+.tbtn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 9px;font:inherit;font-size:13px;cursor:pointer}
+.tbtn:hover{color:var(--fg);border-color:var(--muted)}
+@media(max-width:640px){.nl a.opt{display:none}}
+
+/* about */
+.about{position:relative;display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:start;padding:56px 0 24px}
+.about>div{position:relative;z-index:1}
+.spiral{position:absolute;right:-184px;top:44%;transform:translateY(-50%);width:min(640px,90vw);aspect-ratio:1;opacity:.4;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 68%);mask-image:radial-gradient(circle,#000 38%,transparent 68%)}
+.spiral-s{width:64px;height:64px;opacity:.9}
+.bg-fly{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.17}
+.bg-tb{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7}
+@media(prefers-reduced-motion:reduce){.bg-fly{display:block}.bg-tb{display:none}}
+.page{position:relative;z-index:1}
+@media(max-width:700px){.about{grid-template-columns:1fr}.about .photo-col{order:-1;max-width:220px}.spiral{right:-340px;opacity:.28}}
+h1{font-family:var(--serif);font-size:54px;line-height:1.05;font-weight:400;color:var(--yellow);letter-spacing:-.01em}
+h1 span{color:var(--orange)}
+.sub{margin-top:8px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 22px;font-size:15px}
+.links a{display:inline-flex;gap:6px;align-items:center}
+.links svg{width:16px;height:16px}
+.about p{margin-bottom:1em}
+.draft{font-family:var(--hand);font-size:16px;color:var(--coral);border:1px dashed var(--coral);padding:0 8px;border-radius:99px;margin-left:4px;white-space:nowrap}
+.photo{aspect-ratio:1/1.2;border-radius:16px;padding:3px;background:linear-gradient(160deg,var(--yellow),var(--orange),var(--coral))}
+.photo .slot{border:0;border-radius:13px}
+.cap{font-family:var(--hand);font-size:22px;color:var(--coral);margin-top:10px;transform:rotate(-2deg);text-align:center}
+
+/* sections */
+section{padding:34px 0}
+h2{font-family:var(--serif);font-size:32px;font-weight:400;color:var(--yellow);letter-spacing:0;margin-bottom:6px;display:flex;align-items:baseline;gap:12px}
+h2 small{font-family:var(--hand);font-size:20px;font-weight:700;color:var(--coral)}
+.rule{border:0;border-top:1px solid var(--line);margin:0 0 18px}
+
+/* research areas */
+.areas{display:grid;grid-template-columns:96px 1fr;gap:10px 14px;align-items:baseline}
+.areas .lab{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:none;border:1px solid var(--line);color:var(--body);padding:3px 12px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chip:hover{border-color:var(--coral);color:#fff}
+.chip.on{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.chip small{opacity:.55;margin-left:5px;font-size:11px}
+.hint{margin-top:14px;font-family:var(--hand);font-size:21px;color:var(--orange);min-height:26px}
+
+/* updates */
+.upd{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:7px 0;border-top:1px solid var(--line)}
+.upd:last-child{border-bottom:1px solid var(--line)}
+.upd .d{color:var(--muted);font-size:14.5px}
+.more{margin-top:12px;background:none;border:0;color:var(--link);font:inherit;font-size:14.5px;cursor:pointer;padding:0}
+.more:hover{text-decoration:underline}
+
+/* publications */
+.pub.noimg{grid-template-columns:34px 1fr}
+.pub{display:grid;grid-template-columns:34px 170px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line);transition:opacity .3s}
+.pub:last-child{border-bottom:1px solid var(--line)}
+.pub.dim{opacity:.25}.pub.gone{display:none}
+.pub .n{font-family:var(--serif);color:var(--coral);font-size:22px;padding-top:2px}
+.pub .thumb{aspect-ratio:4/3;border-radius:8px;overflow:hidden;align-self:start}
+.pub h3{font-family:var(--serif);font-size:22px;line-height:1.25;font-weight:400;color:var(--yellow)}
+.pub .auth{font-style:italic;font-size:14.5px;margin-top:4px}
+.pub .auth b{font-style:normal}
+.pub .venue{font-size:14px;color:var(--muted);margin-top:2px}
+.pb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lb{font-size:12.5px;padding:2px 10px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--body);cursor:pointer;font-family:inherit}
+.lb:hover{border-color:var(--orange);background:var(--orange);color:var(--ink);text-decoration:none}
+.det{display:none;margin-top:10px}
+.pub.open .det{display:block}
+.det ul{padding-left:18px;font-size:14.5px}
+.det li{margin-bottom:3px}
+.slot.contain{background:#fff}.slot.contain img{object-fit:contain}
+.fig{margin-top:14px;max-width:640px}.fig img{width:100%;display:block;border-radius:8px;background:#fff}.fig figcaption{font-family:var(--hand);font-size:19px;color:var(--orange);margin-top:6px}
+.kind{font-size:11.5px;color:var(--kind);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.empty{display:none;padding:26px 0;color:var(--muted)}
+@media(max-width:700px){.pub{grid-template-columns:26px 1fr;gap:12px}.pub .thumb{grid-column:2;max-width:260px}.pub .info{grid-column:1/3}}
+
+/* blog */
+.ftabs{display:flex;gap:14px;margin-bottom:10px;font-size:14.5px}
+.ftabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;cursor:pointer;padding:2px 0}
+.ftabs button.on{color:var(--fg);border-color:var(--accent)}
+.post{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit}
+.posts-end{border-top:1px solid var(--line)}
+.post .d{color:var(--muted);font-size:14.5px}
+.post h4{font-family:var(--serif);font-size:19px;font-weight:400;color:var(--yellow)}
+.post:hover h4{color:var(--link)}
+.post p{font-size:14.5px;color:var(--muted)}
+.sample{font-family:var(--hand);font-size:15px;color:var(--coral);border:1px dashed var(--coral);padding:0 8px;border-radius:99px;margin-left:6px;font-weight:700}
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.55);overflow-y:auto;padding:6vh 16px}
+.modal.open{display:flex}
+.sheet{width:min(720px,100%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:32px;position:relative}
+.sheet h3{font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.2;color:var(--yellow);margin:6px 0 14px}
+.sheet p{margin-bottom:1em}
+.sheet .x{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+.share{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.share button{font:inherit;font-size:14px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--body);cursor:pointer}
+.share button.pri{background:var(--orange);border-color:var(--orange);color:var(--ink);font-weight:500}
+.share button.pri:hover{background:var(--coral);border-color:var(--coral)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--accent);color:#000;padding:8px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:300}
+.toast.show{opacity:1}
+
+/* awards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px 36px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+ul.plain{list-style:none}
+ul.plain li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+ul.plain li span{color:var(--muted);font-size:13.5px;display:block}
+h5{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+footer{align-items:center;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:30px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* photo slots */
+.slot{position:relative;width:100%;height:100%;background:var(--card);overflow:hidden;border:1px solid var(--line);border-radius:inherit}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.slot.has img{display:block}
+.slot .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;color:var(--muted);font-size:12px}
+.slot .ph svg{width:28px;height:28px;opacity:.5}
+.slot.has .ph{display:none}
+.slot .ctl{position:absolute;right:6px;top:6px;display:none;z-index:5}
+.edit .slot .ctl{display:block}
+.slot .ctl button{background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:99px;padding:3px 10px;font-size:11px;cursor:pointer}
+.edit .slot{cursor:pointer}
+.edit .slot:hover{outline:2px dashed var(--accent);outline-offset:-2px}
+.slot.drag{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* subtle fade-in */
+.js .fade{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.js .fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.bgnote{margin-top:22px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<canvas class="bg-tb" id="tb" aria-hidden="true"></canvas>
+<svg class="bg-fly" id="fly" viewBox="0 0 100 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+
+<nav>
+  <div class="page">
+    <a class="brand" href="#top">Rithihas <b>Nagisetti</b></a>
+    <div class="nl">
+      <a href="#top" data-s="top">About</a>
+      <a href="#updates" data-s="updates" class="opt">Updates</a>
+      <a href="#blog" data-s="blog">Blog</a>
+      <a href="#research" data-s="research">Publications</a>
+      <a href="#news" data-s="news">News</a>
+      <a href="background.html" class="opt">Background</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page" id="top">
+
+  <div class="about">
+    <div class="fade">
+      <h1>Nagisetti <span>Rithihas</span></h1>
+      <div class="sub">PhD student, Imaging Science · Washington University in St. Louis · <a href="https://jhalab.wustl.edu/" target="_blank" rel="noopener">CMIT Lab</a></div>
+      <div class="links">
+        <a href="mailto:riqxresearch@email.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Email</a>
+        <a href="https://www.linkedin.com/in/riqx/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.02 5 2.5 2.5 0 01.02-5zM3 9.75h4V21H3V9.75zm6.5 0h3.84v1.54h.05c.54-1.01 1.84-2.08 3.79-2.08 4.05 0 4.8 2.67 4.8 6.13V21h-4v-4.9c0-1.17-.02-2.67-1.63-2.67-1.63 0-1.88 1.27-1.88 2.59V21h-4V9.75z"/></svg>LinkedIn</a>
+        <a href="https://github.com/riqx-code" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
+        <a href="https://www.instagram.com/pseudorandomlife/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+      </div>
+      <p>I'm a second-year Imaging Science PhD student in the <a href="https://jhalab.wustl.edu/" target="_blank" rel="noopener"><b>CMIT Lab</b></a> at <b>Washington University in St. Louis</b>. My approach to research is <b>intuitive and first-principles</b>: I like to understand a problem from the ground up, and I borrow ideas from unrelated domains whenever they seem intuitively connected.</p>
+      <p>In my PhD work, I'm moving in a direction where <b>generative AI</b> is a general tool for probing <b>high-dimensional data distributions</b>, and I want to use it to answer <b>clinically relevant questions in SPECT imaging</b>.</p>
+      <p>My academic background is a dual degree from <b>IIT Kharagpur</b>: a B.Tech in Electronics &amp; Communication Engineering and an M.Tech in Vision &amp; Intelligent Systems.</p>
+    </div>
+    <div class="photo-col fade"><div class="photo"><div class="slot" data-slot="portrait" data-default="portrait.jpg" data-file="portrait.jpg" data-label="Click to add your portrait"></div></div></div>
+  </div>
+
+
+  <section id="updates" class="fade">
+    <h2>Updates</h2><hr class="rule">
+    <div id="upd"></div>
+    <button class="more" id="moreUpd">Show older ↓</button>
+  </section>
+
+  <section id="blog" class="fade">
+    <h2>Blog</h2><hr class="rule">
+    <div id="posts"></div>
+  </section>
+
+  <section id="research" class="fade">
+    <h2>Publications</h2><hr class="rule">
+    <div id="pubs"></div>
+    <div class="empty" id="empty"></div>
+  </section>
+
+  <section id="news" class="fade">
+    <h2>News</h2><hr class="rule">
+    <div id="newsList"></div>
+    <p class="bgnote">Looking for education, teaching, awards and tools? See my <a href="background.html">background &rarr;</a></p>
+  </section>
+
+  <footer>
+    
+    <span>© <span id="yr"></span> Nagisetti Rithihas</span>
+    <span>Imaging Science · WashU · CMIT Lab</span>
+  </footer>
+</main>
+
+<div class="modal" id="modal"><article class="sheet" id="sheet"></article></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('pf3_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('pf3_'+k,JSON.stringify(v))}catch(e){}}};
+
+/* ============ CONTENT ============ */
+const UPDATES=[
+ {d:'2025',t:'Started my <b>PhD in Imaging Science</b> at Washington University in St. Louis, in the <b>CMIT Lab</b>.'},
+ {d:'2025',t:'Finished my dual degree (B.Tech ECE + M.Tech Vision &amp; Intelligent Systems) at <b>IIT Kharagpur</b>.'},
+ {d:'2024',t:'Hierarchical punch-recognition pipeline <b>accepted at CVIP 2024</b>.'},
+ {d:'2024',t:'Boxing punch classification paper published at <b>CVCI 2024</b>.'},
+ {d:'2024',t:'Selected for the <b>MISRIP</b> summer research internship at Washington University in St. Louis.'},
+ {d:'2024',t:'Selected for the <b>UARE</b> summer research internship at the University of Alberta.'},
+ {d:'2024',t:'GATE Data Science &amp; AI: <b>All India Rank 421</b>.'}
+];
+const PUBS=[
+ {id:'cvci',kind:'Paper',title:'Efficient Boxing Punch Classification: Fine-Grained Skeleton-based Recognition Made Light',
+  auth:'Vipul Baghel, <b>Nagisetti Rithihas</b>, Babji Srinivasan*, Ravi Sadananda Hegde**',venue:'Computer Vision and Computational Intelligence (CVCI), 2024',
+  tags:['Computer Vision','Deep Learning','Pose estimation','Sports analytics'],
+  img:'pub-cvci.jpg',figcap:'Pipeline: pose estimation on the full video, then punch detection on 40-frame batches with window sizes W = 1 and W = 20.',
+  det:['Processed and annotated 6 hours of video into a 1,500-labeled human pose sequence dataset.','Pose-to-pose graph and 3D pose algorithm for punch classification: 88% accuracy.','Classical ML (SVM, Random Forest, KNN) with fifth-order angular encodings: 99% test accuracy with KNN.'],links:[]},
+ {id:'cvip',kind:'Paper',title:'A Novel Hierarchical Pipeline for Fine-Grained Punch Recognition in Uncontrolled Settings',
+  auth:'Vipul Baghel, Sagar Deep Deb, <b>Nagisetti Rithihas</b>, Babji Srinivasan, Ravi Sadananda Hegde*',venue:'International Conference on Computer Vision &amp; Image Processing (CVIP), 2024 · accepted',
+  tags:['Computer Vision','Deep Learning','Pose estimation','Sports analytics'],
+  det:['Wild-setting bout classification; per-frame punch probability modelled as regression, detecting punches with 96.09% accuracy.','Joint work of IIT Gandhinagar and IIT Madras on remote-sensing-based combat sports analytics (SRIP 2023, Prof. Ravi Hegde).'],links:[]}
+];
+const METHODS=['Generative AI','Computer Vision','Deep Learning','3D reconstruction','Pose estimation','Signal processing','Interpretable AI'];
+const APPS=['SPECT imaging','Medical imaging','Biomedical signals','Sports analytics','Robotics'];
+const POSTS=[
+ {id:'random-matrix-universality',kind:'blog',date:'Coming soon',title:'Universality in Random Matrix Spectra',
+  summary:'Wigner\'s semicircle law and the Marchenko-Pastur distribution of the spectrum.',
+  body:['<p>Coming soon.</p>'],
+  li:'Coming soon: Universality in random matrix spectra, from the Wigner semicircle law to the Marchenko-Pastur distribution. #RandomMatrixTheory #Math'},
+ {id:'phd-start',kind:'news',date:'2025',title:'Starting my PhD in Imaging Science at WashU',
+  summary:'A new chapter at the CMIT lab, working on SPECT imaging, generative AI and safe medical AI.',
+  body:['<p>Sample post. Replace with your announcement. I have joined the <b>Imaging Science PhD program at Washington University in St. Louis</b> and the <b>CMIT lab</b>.</p>','<p>The focus: SPECT imaging, generative AI, and interpretable &amp; safe AI for medical imaging.</p>'],
+  li:"Excited to share that I've started my PhD in Imaging Science at Washington University in St. Louis, in the CMIT lab! I'll be working on SPECT imaging, generative AI, and interpretable & safe AI for medical imaging. More soon. #PhD #MedicalImaging #SPECT #GenerativeAI"},
+ {id:'video-note',kind:'news',date:'2025',title:'PseudoRandomLife: videos about PhD life',
+  summary:'New videos on research, IIT life and concepts explained with animation.',
+  body:['<p>Sample. Announce a new video here, with the YouTube link.</p>'],
+  li:'New video on PseudoRandomLife: life as a PhD student and ex-IITian, with animations. Link in comments. #PhDLife #YouTube'}
+];
+
+/* ============ helpers ============ */
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),2000)};
+const copy=async(txt,msg)=>{try{await navigator.clipboard.writeText(txt);toast(msg)}catch(e){const ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast(msg)}catch(_){toast('Copy not available')}ta.remove()}};
+$('#yr').textContent=new Date().getFullYear();
+
+
+/* sunflower spiral (golden angle): looks random, follows a rule */
+const mixc=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const A=p(a),B=p(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*t)).join(',')+')'};
+function spiral(svg){const n=+svg.dataset.n||400,ga=Math.PI*(3-Math.sqrt(5));svg.setAttribute('viewBox','0 0 100 100');let h='';
+  for(let i=1;i<=n;i++){const t=Math.sqrt(i/n),r=t*48,a=i*ga,x=50+r*Math.cos(a),y=50+r*Math.sin(a),c=t<.5?mixc('#F6C21C','#F29A1F',t*2):mixc('#F29A1F','#FF6A3D',(t-.5)*2);
+    h+=`<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="${(0.3+t*0.95).toFixed(2)}" fill="${c}"/>`}
+  svg.innerHTML=h}
+$$('svg.spiral,svg.spiral-s').forEach(spiral);
+
+/* Lorenz attractor ("butterfly"): chaotic, yet fully deterministic */
+(function(){const svg=$('#fly');if(!svg)return;let x=1,y=1,z=1;const sg=10,rho=28,be=8/3,dt=.006,pts=[];
+  for(let i=0;i<10500;i++){const dx=sg*(y-x),dy=x*(rho-z)-y,dz=x*y-be*z;x+=dx*dt;y+=dy*dt;z+=dz*dt;if(i>500)pts.push([50+x*1.9,76-z*1.35])}
+  const N=100,per=Math.floor(pts.length/N);let h='';
+  for(let k=0;k<N;k++){const seg=pts.slice(k*per,(k+1)*per+1),t=k/N,c=t<.5?mixc('#F6C21C','#F29A1F',t*2):mixc('#F29A1F','#FF6A3D',(t-.5)*2);
+    h+=`<polyline points="${seg.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' ')}" fill="none" stroke="${c}" stroke-width=".22" stroke-linecap="round" stroke-linejoin="round"/>`}
+  svg.innerHTML=h})();
+
+/* Three-body problem in 3D on a wrap-around screen. Your cursor / finger / scrolling is a 4th, heavier particle. */
+(function(){
+  const cv=$('#tb');if(!cv)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){cv.style.display='none';return}
+  const ctx=cv.getContext('2d'),COL=['#F6C21C','#F29A1F','#FF6A3D','#FFDB75','#DB4A2B'],MS=[1,1,1,.7,.7],CREAM='#FFF3DC',eps2=.0009,PM=2.2;   /* PM = cursor mass (bodies have mass 1) */
+  let W,H,S,dpr,L=[4.4,3,3];
+  function size(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);S=Math.min(W/4.4,H*.55);L=[W/S,H/S,3]}
+  size();addEventListener('resize',size);
+  const mi=(d,l)=>d-l*Math.round(d/l);                       /* shortest way round the wrap-around box */
+  let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296-.5};   /* pseudorandom, but deterministic */
+  const rot=v=>{const a=.55,b=.35,x=v[0],y=v[1],z=v[2],x1=x*Math.cos(b)+z*Math.sin(b),z1=-x*Math.sin(b)+z*Math.cos(b);return[x1,y*Math.cos(a)-z1*Math.sin(a),y*Math.sin(a)+z1*Math.cos(a)]};
+  let B;
+  function init(jit){const x1=[-0.97000436,0.24308753,0],v3=[-0.93240737,-0.86473146,0],h=[-v3[0]/2,-v3[1]/2,0];   /* figure-eight, tilted into 3D */
+    B=[{p:rot(x1),v:rot(h)},{p:rot([-x1[0],-x1[1],0]),v:rot(h)},{p:rot([0,0,0]),v:rot(v3)},
+      {p:[1.7,-0.9,0.5],v:[0,.35,.1]},{p:[-1.6,1.0,-0.6],v:[0,-.35,-.1]}];   /* two extra, lighter bodies that fall in and stir the figure-eight */
+    B.forEach(b=>{if(jit)for(let k=0;k<3;k++)b.p[k]+=rnd()*.03;b.trail=[];b.cut=false})}
+  init(false);
+
+  /* the cursor / finger particle (client pixels) */
+  const P={x:W/2,y:H/2,trail:[],cut:false,t:-1e9,down:false,act:0};
+  const poke=()=>{P.t=performance.now()};
+  addEventListener('pointermove',e=>{P.x=e.clientX;P.y=e.clientY;poke()},{passive:true});
+  addEventListener('pointerdown',e=>{P.x=e.clientX;P.y=e.clientY;P.down=true;poke()},{passive:true});
+  addEventListener('pointerup',()=>{P.down=false;poke()},{passive:true});
+  addEventListener('pointercancel',()=>{P.down=false;poke()},{passive:true});    /* touch scroll cancels the pointer; scroll below takes over */
+  let sy=scrollY;
+  addEventListener('scroll',()=>{const d=scrollY-sy;sy=scrollY;if(!d)return;poke();P.y=((P.y-d*.8)%H+H)%H;P.cut=true},{passive:true});   /* scrolling drags the particle along with the page */
+  function pointerAct(){const idle=performance.now()-P.t;return P.down?1:Math.max(0,Math.min(1,1-(idle-300)/1500))}   /* strong while moving, fades after ~2s idle */
+  let near=0;
+  function accs(){const gx=(P.x-W/2)/S,gy=(P.y-H/2)/S,m=PM*P.act;
+    return B.map((b,i)=>{const a=[0,0,0];
+      B.forEach((o,j)=>{if(i===j)return;const d=[mi(o.p[0]-b.p[0],L[0]),mi(o.p[1]-b.p[1],L[1]),mi(o.p[2]-b.p[2],L[2])],r2=d[0]*d[0]+d[1]*d[1]+d[2]*d[2]+eps2,inv=MS[j]/(r2*Math.sqrt(r2));for(let k=0;k<3;k++)a[k]+=d[k]*inv});
+      if(m>.01){const d=[mi(gx-b.p[0],L[0]),mi(gy-b.p[1],L[1]),-b.p[2]],r2=d[0]*d[0]+d[1]*d[1]+d[2]*d[2]+.06,inv=m/(r2*Math.sqrt(r2));for(let k=0;k<3;k++)a[k]+=d[k]*inv}   /* ordinary gravity, from a heavier mass */
+      return a})}
+  function step(dt){let A=accs();B.forEach((b,i)=>{for(let k=0;k<3;k++){b.v[k]+=A[i][k]*dt/2;b.p[k]+=b.v[k]*dt}});
+    A=accs();B.forEach((b,i)=>{for(let k=0;k<3;k++)b.v[k]+=A[i][k]*dt/2;for(let k=0;k<3;k++)if(Math.abs(b.p[k])>L[k]/2){b.p[k]=mi(b.p[k],L[k]);b.cut=true}})}
+  const depth=b=>{const d=b.p[2]/(L[2]/2);return{f:1+.4*d,a:(.5+.5*(d+1)/2)*(1-Math.min(1,Math.abs(d))**6)}};   /* nearer = bigger + brighter */
+  const TAIL=110,CTAIL=40;      /* tail length in frames: each particle redraws its own recent path, nothing is left on the background */
+  function frame(){
+    P.act=pointerAct();
+    ctx.clearRect(0,0,W,H);ctx.lineCap='round';ctx.lineJoin='round';
+    {const gx=(P.x-W/2)/S,gy=(P.y-H/2)/S;let best=1e9;B.forEach((b,i)=>{const d=mi(b.p[0]-gx,L[0])**2+mi(b.p[1]-gy,L[1])**2;if(d<best){best=d;near=i}})}
+    B.forEach(b=>b.anyCut=false);
+    for(let k=0;k<8;k++){step(.001);B.forEach(b=>{if(b.cut){b.anyCut=true;b.cut=false}})}
+    B.forEach(b=>{const q=depth(b);b.trail.push({x:W/2+b.p[0]*S,y:H/2+b.p[1]*S,a:q.a,f:q.f,cut:b.anyCut});if(b.trail.length>TAIL)b.trail.shift()});
+    /* tails: thin and transparent at the old end, thicker and brighter at the particle */
+    B.forEach((b,i)=>{const T=b.trail,n=T.length;ctx.strokeStyle=COL[i];
+      for(let j=1;j<n;j++){if(T[j].cut)continue;const u=j/n,q=T[j];ctx.globalAlpha=q.a*Math.pow(u,1.7)*.9;ctx.lineWidth=(.5+2.1*u)*q.f;ctx.beginPath();ctx.moveTo(T[j-1].x,T[j-1].y);ctx.lineTo(q.x,q.y);ctx.stroke()}});
+    /* heads */
+    B.forEach((b,i)=>{const h=b.trail[b.trail.length-1];if(!h)return;ctx.globalAlpha=Math.min(1,h.a+.15);ctx.fillStyle=COL[i];ctx.shadowColor=COL[i];ctx.shadowBlur=14*h.f;ctx.beginPath();ctx.arc(h.x,h.y,(3+(i===near?P.act*2:0))*h.f,0,6.2832);ctx.fill()});
+    ctx.shadowBlur=0;
+    ctx.globalAlpha=1;
+    if(B.some(b=>!isFinite(b.p[0])||Math.hypot(b.v[0],b.v[1],b.v[2])>14)){init(true)}
+    requestAnimationFrame(frame)}
+  cv.__dbg=()=>({b:B.map(b=>b.p.map(v=>+v.toFixed(2))),act:+P.act.toFixed(2)});
+  requestAnimationFrame(frame);
+})();
+
+/* updates */
+const SHOW=4;let allUpd=false;
+function renderUpd(){
+  $('#upd').innerHTML=UPDATES.slice(0,allUpd?undefined:SHOW).map(u=>`<div class="upd"><span class="d">${u.d}</span><span>${u.t}</span></div>`).join('');
+  $('#moreUpd').style.display=UPDATES.length>SHOW?'':'none';
+  $('#moreUpd').textContent=allUpd?'Show fewer ↑':'Show older ↓';
+}
+$('#moreUpd').onclick=()=>{allUpd=!allUpd;renderUpd()};
+renderUpd();
+
+/* photo slots (stored in this browser only, for fine-tuning) */
+const mem=new Map();
+const idb=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('pf-slots',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const dbOp=async(mode,fn)=>{try{const db=await idb();return await new Promise((res,rej)=>{const tx=db.transaction('s',mode);const r=fn(tx.objectStore('s'));tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>rej(tx.error)})}catch(e){return undefined}};
+const saveImg=(k,v)=>{mem.set(k,v);return dbOp('readwrite',s=>s.put(v,k))};
+const delImg=k=>{mem.delete(k);return dbOp('readwrite',s=>s.delete(k))};
+const getImg=async k=>mem.get(k)||await dbOp('readonly',s=>s.get(k));
+const toURL=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const sc=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*sc;c.height=im.height*sc;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.88))};im.onerror=rej;im.src=u});
+const CAM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>';
+function initSlot(el){
+  if(!el.dataset.default){const t=el.closest('.thumb');(t||el).style.display='none';el.closest('.pub')&&el.closest('.pub').classList.add('noimg');return}
+  el.innerHTML='<img alt="">';const img=el.querySelector('img');img.src=el.dataset.default;el.classList.add('has');
+}
+
+/* publications + filter */
+$('#pubs').innerHTML=PUBS.map((p,i)=>`<article class="pub" data-tags="${p.tags.join('|')}">
+  <div class="n">${i+1}.</div>
+  <div class="thumb"><div class="slot${p.img?' contain':''}" data-slot="pub-${p.id}" data-default="${p.img||''}" data-label="${p.kind} image"></div></div>
+  <div class="info"><span class="kind">${p.kind}</span><h3>${p.title}</h3><div class="auth">${p.auth}</div><div class="venue">${p.venue}</div>
+  <div class="pb"><button class="lb" data-det>Details</button>${p.links.map(l=>`<a class="lb" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('')}</div>
+  <div class="det"><ul>${p.det.map(d=>`<li>${d}</li>`).join('')}</ul>${p.img?`<figure class="fig"><img src="${p.img}" alt="${p.figcap}"><figcaption>${p.figcap}</figcaption></figure>`:''}</div></div>
+</article>`).join('');
+$$('.slot').forEach(initSlot);
+$('#pubs').addEventListener('click',e=>{const b=e.target.closest('[data-det]');if(b)b.closest('.pub').classList.toggle('open')});
+
+/* posts */
+const postRow=p=>`<button class="post" data-id="${p.id}"><span class="d">${p.date}</span><span><h4>${p.title}${p.sample?'<span class="sample">sample</span>':''}</h4><p>${p.summary}</p></span></button>`;
+$('#posts').innerHTML=POSTS.filter(p=>p.kind==='blog').map(postRow).join('');
+$('#newsList').innerHTML=POSTS.filter(p=>p.kind==='news').map(postRow).join('');
+const modal=$('#modal');
+function openPost(id,push=true){
+  const p=POSTS.find(x=>x.id===id);if(!p)return;
+  $('#sheet').innerHTML=`<button class="x" aria-label="Close">✕</button><span class="kind">${p.kind}</span>${p.sample?'<span class="sample">sample</span>':''}<h3>${p.title}</h3><div style="color:var(--muted);font-size:14px;margin-bottom:16px">${p.date}</div>${p.body.join('')}<div class="share"><button class="pri" data-a="li">Copy LinkedIn post</button><button data-a="link">Copy link</button></div>`;
+  modal.classList.add('open');modal.scrollTop=0;document.body.style.overflow='hidden';
+  if(push&&location.hash!=='#post-'+id){try{history.replaceState(null,'','#post-'+id)}catch(e){}}
+  $('#sheet').onclick=e=>{const a=e.target.dataset.a;if(e.target.classList.contains('x'))closePost();const url=location.href.split('#')[0]+'#post-'+p.id;if(a==='li')copy(p.li+'\n\n'+url,'LinkedIn post copied');if(a==='link')copy(url,'Link copied')};
+}
+function closePost(){modal.classList.remove('open');document.body.style.overflow='';if(location.hash.startsWith('#post-')){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}}
+['#posts','#newsList'].forEach(q=>$(q).onclick=e=>{const c=e.target.closest('.post');if(c)openPost(c.dataset.id)});
+modal.onclick=e=>{if(e.target===modal)closePost()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closePost()});
+addEventListener('hashchange',()=>{if(location.hash.startsWith('#post-'))openPost(location.hash.slice(6),false);else if(modal.classList.contains('open'))closePost()});
+
+/* nav highlight */
+const secs=['top','updates','blog','research','news'];
+addEventListener('scroll',()=>{let cur='top';secs.forEach(id=>{const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<innerHeight*.35)cur=id});$$('.nl a').forEach(a=>a.classList.toggle('on',a.dataset.s===cur))},{passive:true});
+$$('.nl a').forEach(a=>a.addEventListener('click',e=>{const t=document.getElementById(a.dataset.s);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}}));
+
+/* gentle fade-in on scroll */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.documentElement.classList.add('js');
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  $$('.fade').forEach(el=>io.observe(el));
+}
+if(location.hash.startsWith('#post-'))openPost(location.hash.slice(6),false);
+})();
+</script>
+</body>
+</html>

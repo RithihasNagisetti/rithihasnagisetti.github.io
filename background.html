@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Background · Nagisetti Rithihas</title>
+<meta name="description" content="Nagisetti Rithihas — PhD student in Imaging Science at Washington University in St. Louis (CMIT Lab). SPECT imaging, generative AI, interpretable and safe AI for medical imaging.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --yellow:#F6C21C; --orange:#F29A1F; --coral:#FF6A3D;
+  --bg:#211C19; --bg-2:#37201A; --cream:#FFF3DC;
+  --accent:var(--orange); --yl:var(--yellow); --link:var(--orange); --kind:var(--coral);
+  --fg:#FFFFFF; --body:var(--cream); --muted:#BFB29D; --card:#2c231f; --line:rgba(255,243,220,.16); --ink:#211C19;
+  --serif:'DM Serif Display',Georgia,serif; --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg) linear-gradient(180deg,var(--bg) 0%,var(--bg-2) 100%);color:var(--body);overflow-x:hidden;font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+.links a{font-weight:500}
+a:hover{color:var(--coral);text-decoration:underline;text-underline-offset:3px}
+b,strong{color:var(--yl);font-weight:600}
+.page{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .page{display:flex;align-items:center;justify-content:space-between;height:56px;gap:16px}
+nav .brand{font-family:var(--serif);font-size:20px;color:var(--yellow)}
+nav .brand b{color:var(--orange);font-weight:400}
+.nl{display:flex;gap:22px;align-items:center;font-size:14.5px;flex-wrap:wrap}
+.nl a{color:var(--muted)}.nl a:hover,.nl a.on{color:var(--cream);text-decoration:none}
+.nl a.on{border-bottom:2px solid var(--coral)}
+.tbtn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:6px;padding:3px 9px;font:inherit;font-size:13px;cursor:pointer}
+.tbtn:hover{color:var(--fg);border-color:var(--muted)}
+@media(max-width:640px){.nl a.opt{display:none}}
+
+/* about */
+.about{position:relative;display:grid;grid-template-columns:1fr 280px;gap:48px;align-items:start;padding:56px 0 24px}
+.about>div{position:relative;z-index:1}
+.spiral{position:absolute;right:-184px;top:44%;transform:translateY(-50%);width:min(640px,90vw);aspect-ratio:1;opacity:.4;pointer-events:none;z-index:0;-webkit-mask-image:radial-gradient(circle,#000 38%,transparent 68%);mask-image:radial-gradient(circle,#000 38%,transparent 68%)}
+.spiral-s{width:64px;height:64px;opacity:.9}
+.bg-fly{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.17}
+.bg-tb{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7}
+@media(prefers-reduced-motion:reduce){.bg-fly{display:block}.bg-tb{display:none}}
+.page{position:relative;z-index:1}
+@media(max-width:700px){.about{grid-template-columns:1fr}.about .photo-col{order:-1;max-width:220px}.spiral{right:-340px;opacity:.28}}
+h1{font-family:var(--serif);font-size:54px;line-height:1.05;font-weight:400;color:var(--yellow);letter-spacing:-.01em}
+h1 span{color:var(--orange)}
+.sub{margin-top:8px;color:var(--muted)}
+.links{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 22px;font-size:15px}
+.links a{display:inline-flex;gap:6px;align-items:center}
+.links svg{width:16px;height:16px}
+.about p{margin-bottom:1em}
+.draft{font-family:var(--hand);font-size:16px;color:var(--coral);border:1px dashed var(--coral);padding:0 8px;border-radius:99px;margin-left:4px;white-space:nowrap}
+.photo{aspect-ratio:1/1.2;border-radius:16px;padding:3px;background:linear-gradient(160deg,var(--yellow),var(--orange),var(--coral))}
+.photo .slot{border:0;border-radius:13px}
+.cap{font-family:var(--hand);font-size:22px;color:var(--coral);margin-top:10px;transform:rotate(-2deg);text-align:center}
+
+/* sections */
+section{padding:34px 0}
+h2{font-family:var(--serif);font-size:32px;font-weight:400;color:var(--yellow);letter-spacing:0;margin-bottom:6px;display:flex;align-items:baseline;gap:12px}
+h2 small{font-family:var(--hand);font-size:20px;font-weight:700;color:var(--coral)}
+.rule{border:0;border-top:1px solid var(--line);margin:0 0 18px}
+
+/* research areas */
+.areas{display:grid;grid-template-columns:96px 1fr;gap:10px 14px;align-items:baseline}
+.areas .lab{font-size:13px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:none;border:1px solid var(--line);color:var(--body);padding:3px 12px;border-radius:99px;font:inherit;font-size:14px;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.chip:hover{border-color:var(--coral);color:#fff}
+.chip.on{background:var(--orange);color:var(--ink);border-color:var(--orange)}
+.chip small{opacity:.55;margin-left:5px;font-size:11px}
+.hint{margin-top:14px;font-family:var(--hand);font-size:21px;color:var(--orange);min-height:26px}
+
+/* updates */
+.upd{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:7px 0;border-top:1px solid var(--line)}
+.upd:last-child{border-bottom:1px solid var(--line)}
+.upd .d{color:var(--muted);font-size:14.5px}
+.more{margin-top:12px;background:none;border:0;color:var(--link);font:inherit;font-size:14.5px;cursor:pointer;padding:0}
+.more:hover{text-decoration:underline}
+
+/* publications */
+.pub{display:grid;grid-template-columns:34px 170px 1fr;gap:18px;padding:22px 0;border-top:1px solid var(--line);transition:opacity .3s}
+.pub:last-child{border-bottom:1px solid var(--line)}
+.pub.dim{opacity:.25}.pub.gone{display:none}
+.pub .n{font-family:var(--serif);color:var(--coral);font-size:22px;padding-top:2px}
+.pub .thumb{aspect-ratio:4/3;border-radius:8px;overflow:hidden;align-self:start}
+.pub h3{font-family:var(--serif);font-size:22px;line-height:1.25;font-weight:400;color:var(--yellow)}
+.pub .auth{font-style:italic;font-size:14.5px;margin-top:4px}
+.pub .auth b{font-style:normal}
+.pub .venue{font-size:14px;color:var(--muted);margin-top:2px}
+.pb{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.lb{font-size:12.5px;padding:2px 10px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--body);cursor:pointer;font-family:inherit}
+.lb:hover{border-color:var(--orange);background:var(--orange);color:var(--ink);text-decoration:none}
+.det{display:none;margin-top:10px}
+.pub.open .det{display:block}
+.det ul{padding-left:18px;font-size:14.5px}
+.det li{margin-bottom:3px}
+.slot.contain{background:#fff}.slot.contain img{object-fit:contain}
+.fig{margin-top:14px;max-width:640px}.fig img{width:100%;display:block;border-radius:8px;background:#fff}.fig figcaption{font-family:var(--hand);font-size:19px;color:var(--orange);margin-top:6px}
+.kind{font-size:11.5px;color:var(--kind);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.empty{display:none;padding:26px 0;color:var(--muted)}
+@media(max-width:700px){.pub{grid-template-columns:26px 1fr;gap:12px}.pub .thumb{grid-column:2;max-width:260px}.pub .info{grid-column:1/3}}
+
+/* blog */
+.ftabs{display:flex;gap:14px;margin-bottom:10px;font-size:14.5px}
+.ftabs button{background:none;border:0;border-bottom:2px solid transparent;color:var(--muted);font:inherit;cursor:pointer;padding:2px 0}
+.ftabs button.on{color:var(--fg);border-color:var(--accent)}
+.post{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--line);cursor:pointer;width:100%;text-align:left;background:none;border-left:0;border-right:0;border-bottom:0;font:inherit;color:inherit}
+.posts-end{border-top:1px solid var(--line)}
+.post .d{color:var(--muted);font-size:14.5px}
+.post h4{font-family:var(--serif);font-size:19px;font-weight:400;color:var(--yellow)}
+.post:hover h4{color:var(--link)}
+.post p{font-size:14.5px;color:var(--muted)}
+.sample{font-family:var(--hand);font-size:15px;color:var(--coral);border:1px dashed var(--coral);padding:0 8px;border-radius:99px;margin-left:6px;font-weight:700}
+.modal{position:fixed;inset:0;z-index:200;display:none;align-items:flex-start;justify-content:center;background:rgba(0,0,0,.55);overflow-y:auto;padding:6vh 16px}
+.modal.open{display:flex}
+.sheet{width:min(720px,100%);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:32px;position:relative}
+.sheet h3{font-family:var(--serif);font-size:30px;font-weight:400;line-height:1.2;color:var(--yellow);margin:6px 0 14px}
+.sheet p{margin-bottom:1em}
+.sheet .x{position:absolute;right:14px;top:12px;background:none;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+.share{margin-top:24px;padding-top:16px;border-top:1px solid var(--line);display:flex;gap:10px;flex-wrap:wrap}
+.share button{font:inherit;font-size:14px;padding:6px 14px;border-radius:6px;border:1px solid var(--line);background:none;color:var(--body);cursor:pointer}
+.share button.pri{background:var(--orange);border-color:var(--orange);color:var(--ink);font-weight:500}
+.share button.pri:hover{background:var(--coral);border-color:var(--coral)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:var(--accent);color:#000;padding:8px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:300}
+.toast.show{opacity:1}
+
+/* awards */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6px 36px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+ul.plain{list-style:none}
+ul.plain li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+ul.plain li span{color:var(--muted);font-size:13.5px;display:block}
+h5{font-size:13px;font-weight:500;color:var(--muted);margin:0 0 6px;text-transform:uppercase;letter-spacing:.06em}
+footer{align-items:center;padding:30px 0 60px;border-top:1px solid var(--line);margin-top:30px;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+/* photo slots */
+.slot{position:relative;width:100%;height:100%;background:var(--card);overflow:hidden;border:1px solid var(--line);border-radius:inherit}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+.slot.has img{display:block}
+.slot .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;color:var(--muted);font-size:12px}
+.slot .ph svg{width:28px;height:28px;opacity:.5}
+.slot.has .ph{display:none}
+.slot .ctl{position:absolute;right:6px;top:6px;display:none;z-index:5}
+.edit .slot .ctl{display:block}
+.slot .ctl button{background:rgba(0,0,0,.7);color:#fff;border:0;border-radius:99px;padding:3px 10px;font-size:11px;cursor:pointer}
+.edit .slot{cursor:pointer}
+.edit .slot:hover{outline:2px dashed var(--accent);outline-offset:-2px}
+.slot.drag{outline:2px solid var(--accent);outline-offset:-2px}
+
+/* subtle fade-in */
+.js .fade{opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease}
+.js .fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.js .fade{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.bgnote{margin-top:22px;font-size:15px;color:var(--muted)}
+</style>
+</head>
+<body class="edit">
+
+<nav>
+  <div class="page">
+    <a class="brand" href="index.html">Rithihas <b>Nagisetti</b></a>
+    <div class="nl">
+      <a href="index.html">&larr; Home</a>
+      <a href="index.html#blog">Blog</a>
+      <a href="index.html#research">Publications</a>
+      <a href="index.html#news">News</a>
+    </div>
+  </div>
+</nav>
+
+<main class="page" id="top">
+  <section id="more" class="fade" style="padding-top:48px">
+    <h1 style="font-family:var(--serif);font-weight:400;color:var(--yellow);font-size:38px">Background</h1><p style="margin:6px 0 4px;color:var(--muted)">Education, teaching, awards and tools.</p><hr class="rule">
+    <div class="two">
+      <div>
+        <h5>Education</h5>
+        <ul class="plain">
+          <li><b>PhD, Imaging Science</b> · WashU, St. Louis<span>2025 – present · <a href="https://jhalab.wustl.edu/" target="_blank" rel="noopener">CMIT Lab</a></span></li>
+          <li><b>B.Tech ECE + M.Tech Vision &amp; Intelligent Systems</b> · IIT Kharagpur<span>2020 – 2025 · dual degree</span></li>
+          <li><b>Sri Chaitanya Junior College</b> · Khammam<span>2018 – 2020</span></li>
+        </ul>
+        <h5 style="margin-top:22px">Teaching</h5>
+        <ul class="plain">
+          <li><b>TA, Biomedical Systems Engineering &amp; Automation</b><span>IIT Kharagpur · 2025</span></li>
+          <li><b>TA, Basic Electronics Lab</b><span>IIT Kharagpur · 2024</span></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Awards &amp; selections</h5>
+        <ul class="plain">
+          <li><b>GATE Data Science &amp; AI, AIR 421</b><span>2024</span></li>
+          <li><b>MISRIP, Washington University in St. Louis</b><span>2024 · summer research internship</span></li>
+          <li><b>UARE, University of Alberta</b><span>2024 · selected</span></li>
+          <li><b>SRIP, IIT Gandhinagar</b><span>2023 · selected from 36,000 applicants</span></li>
+          <li><b>JEE Advanced, AIR 1969</b><span>2020 · among 1.8 million candidates</span></li>
+          <li><b>TS EAMCET, rank 310</b><span>2020 · among ~100,000 candidates</span></li>
+        </ul>
+      </div>
+    </div>
+    <h5 style="margin-top:22px">Tools</h5>
+    <p style="font-size:15px">Python, MATLAB, CUDA, XCAT, SIMIND, InstantNeRF, AlphaPose, Roboflow, CVAT, Open3D, Microsoft Visio</p>
+  </section>
+
+  <footer>
+    
+    <span>© <span id="yr"></span> Nagisetti Rithihas</span>
+    <span>Imaging Science · WashU · CMIT Lab</span>
+  </footer>
+</main>
+<script>document.getElementById("yr").textContent=new Date().getFullYear();document.documentElement.classList.remove("js")</script>
+</body>
+</html>
